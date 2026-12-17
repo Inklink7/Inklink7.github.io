@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+/* Icone XP: raccolta ShizukuIchi/winXP, risorse grafiche Microsoft. */
+.xp-icon { display: inline-block; flex: none; width: 16px; height: 16px; background: center / contain no-repeat; }
+[data-app="profile"] .xp-icon, [data-icon="profile"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/308(32x32).png"); }
+[data-app="experience"] .xp-icon, [data-icon="experience"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/337(32x32).png"); }
+[data-app="notepad"] .xp-icon, [data-icon="notepad"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/327(32x32).png"); }
+[data-app="skills"] .xp-icon, [data-icon="skills"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/676(32x32).png"); }
+[data-app="projects"] .xp-icon, [data-icon="projects"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/318(32x32).png"); }
+[data-app="contact"] .xp-icon, [data-icon="contact"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/887(32x32).png"); }
+[data-app="recycle"] .xp-icon, [data-icon="recycle"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/360(32x32).png"); }
+[data-app="about"] .xp-icon, [data-icon="about"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/747(32x32).png"); }
+.github-link .xp-icon { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/ie.png"); }
+#shutdown .xp-icon { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/310(32x32).png"); }
+.tray-volume { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/690(16x16).png"); }
+.start-logo.xp-icon { width: 23px; height: 23px; vertical-align: middle; background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/windows.png"); }
+.user-avatar { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/user.png") !important; background-size: cover !important; background-position: center !important; }
+.desktop-icon .xp-icon { width: 42px; height: 42px; background-size: 32px 32px; }
+.start-main button > .xp-icon { width: 32px; height: 32px; }
+.window-icon, .task-icon { width: 16px; height: 16px; display: inline-block; flex: none; background-position: center; background-size: contain; background-repeat: no-repeat; vertical-align: middle; }
+.task-icon { margin-right: 5px; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font: 13px Tahoma, Verdana, sans-serif; color: #182343; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.desktop { position: absolute; inset: 0 0 34px; overflow: hidden; user-select: none; }
+.wallpaper { position: absolute; inset: 0; background: url("https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png") center / cover no-repeat, radial-gradient(ellipse 90% 47% at 76% 107%, #70b92b 0 58%, transparent 59%), radial-gradient(ellipse 80% 44% at 14% 108%, #419f19 0 61%, transparent 62%), linear-gradient(#267dd0, #83c9f2 65%, #c3e7f4); }
+.desktop-icons { position: absolute; left: 9px; top: 12px; bottom: 8px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 5px; }
+.desktop-icon { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; width: 86px; min-height: 82px; padding: 4px; color: white; background: transparent; border: 1px solid transparent; text-shadow: 1px 1px 3px #142e38, 1px 1px 2px #142e38; }
+.icon-art { font-family: "Segoe UI Emoji", sans-serif; font-size: 36px; line-height: 42px; filter: drop-shadow(1px 2px 1px #49666b); }
+.icon-label { line-height: 16px; padding: 1px 4px; border: 1px solid transparent; }
+.desktop-icon:hover .icon-art { filter: brightness(1.18) drop-shadow(1px 2px 1px #49666b); }
+.desktop-icon.selected .icon-label, .desktop-icon:focus-visible .icon-label { background: #0b4fbb; border: 1px dotted white; }
+.desktop-icon.selected .icon-art { filter: sepia(.2) hue-rotate(175deg) saturate(1.4) drop-shadow(1px 2px 1px #49666b); }
+.selection { position: absolute; border: 1px dotted #fff; background: rgba(40,110,225,.25); pointer-events: none; z-index: 999; }
+.taskbar { position: absolute; z-index: 2000; bottom: 0; left: 0; right: 0; height: 34px; display: flex; align-items: center; background: linear-gradient(#0997ff 0%,#0053ee 12%,#0050db 55%,#0645ad 100%); box-shadow: 0 -1px 2px #2d66c2; color: #fff; }
+.start-button { position: relative; height: 34px; width: 105px; min-width: 105px; overflow: hidden; padding: 0; border: 0; border-radius: 0 13px 13px 0; color: white; font: bold italic 20px "Trebuchet MS", sans-serif; text-shadow: 1px 2px 2px #164416; background: linear-gradient(#8fd783 0%,#3fac3c 12%,#258a27 60%,#126314 100%); box-shadow: inset -2px 0 5px #10521a; }
+.start-button img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.start-button:hover, .start-button[aria-expanded="true"] { filter: brightness(1.15); }
+.start-logo { color: #ffdf54; font-style: normal; font-size: 23px; text-shadow: 1px 1px #1368bd; }
+.quick-launch { display: flex; align-items: center; gap: 4px; padding: 0 7px; height: 22px; border-right: 1px solid #78a8ed; }
+.quick-launch button { border: 1px solid transparent; background: transparent; padding: 2px; border-radius: 2px; }
+.quick-launch button:hover, .quick-launch button:focus-visible { border-color: #a7d3ff; background: #ffffff33; }
+.task-buttons { display: flex; gap: 4px; flex: 1; min-width: 0; padding: 0 5px; overflow-x: auto; }
+.task-button { width: 165px; min-width: 75px; height: 25px; border: 1px solid #1458b5; border-radius: 3px; background: linear-gradient(#54a5f3,#2783e6); color: white; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.task-button.active { background: linear-gradient(#1553ad,#1d62c0); box-shadow: inset 1px 1px 4px #0d397e; }
+.tray { height: 100%; display: flex; gap: 10px; align-items: center; padding: 0 12px; border-left: 1px solid #0754ba; background: linear-gradient(#16bbf5,#078ce0 50%,#0669b9); box-shadow: inset 1px 0 #7bd6fb; }
+.start-menu { position: absolute; bottom: 34px; left: 0; z-index: 2100; width: min(390px, 100vw); border: 2px solid #1260cd; border-radius: 7px 7px 0 0; overflow: hidden; box-shadow: 3px 4px 12px #12395a88; }
+.start-header { height: 64px; display: flex; align-items: center; gap: 10px; padding: 8px; color: white; font-size: 15px; text-shadow: 1px 1px #17466d; background: linear-gradient(#1972d7,#0755bc 70%,#4f94dd); border-bottom: 2px solid #e9a44c; }
+.user-avatar { display: grid; place-items: center; width: 46px; height: 46px; font-size: 30px; border: 2px solid white; border-radius: 4px; background: #d6e3f1; }
+.start-columns { display: grid; grid-template-columns: 1fr 1fr; min-height: 240px; background: white; }
+.start-main, .start-side { padding: 7px 4px; }
+.start-side { border-left: 1px solid #8fb6e2; background: #d1e5fa; }
+.start-menu button, .start-side a { width: 100%; border: 0; text-align: left; color: #183454; background: transparent; text-decoration: none; display: flex; align-items: center; gap: 8px; padding: 8px; }
+.start-main button > span:first-child { font-size: 25px; }
+.start-main small { display: block; color: #6a6a6a; padding-top: 3px; font-size: 11px; }
+.start-menu button:hover, .start-menu button:focus-visible, .start-side a:hover { background: #316ac5; color: white; }
+.start-menu button:hover small { color: #e9f1ff; }
+.start-footer { display: flex; justify-content: flex-end; background: linear-gradient(#4085d9,#1760c5); padding: 5px; }
+.start-footer button { width: auto; color: white; }
+.window { position: absolute; left: 18%; top: 12%; width: min(590px, 78vw); height: min(440px, 75%); min-width: 260px; min-height: 210px; display: flex; flex-direction: column; border: 3px solid #1762d1; border-top: 0; border-radius: 8px 8px 2px 2px; background: #ece9d8; box-shadow: 3px 5px 12px #142d4c88; user-select: text; }
+.window.maximized { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+.window.opening { animation: xp-open 450ms steps(9, end) both; transform-origin: left bottom; }
+@keyframes xp-open { from { opacity: .4; transform: translate(-30px, 30px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .window.opening { animation: none; } }
+.window.notepad .window-content { padding: 0; display: flex; overflow: hidden; }
+.notepad-editor { width: 100%; height: 100%; resize: none; padding: 4px; border: 1px solid #7f9db9; outline: none; color: #000; background: white; font: 14px "Lucida Console", "Courier New", monospace; line-height: 1.3; }
+.title-bar { flex: 0 0 31px; display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 3px 7px; border-radius: 6px 6px 0 0; color: white; background: linear-gradient(#2c8eff 0%,#0055e7 23%,#0053dc 75%,#0043b5 100%); cursor: move; user-select: none; }
+.title-caption { display: flex; align-items: center; gap: 7px; min-width: 0; text-shadow: 1px 1px #123d8c; }
+.title-caption strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.window-controls { display: flex; gap: 2px; }
+.window-controls button { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid white; border-radius: 3px; padding: 0; color: white; font-weight: bold; background: linear-gradient(#79b4ff,#1765d5 55%,#0c4dad); }
+.window-controls button:hover { filter: brightness(1.2); }
+.window-controls .close-button { background: linear-gradient(#f7a78c,#e65b31 55%,#b92e12); }
+.window-toolbar { flex: 0 0 auto; display: flex; gap: 3px; padding: 3px 6px; border-bottom: 1px solid #b8b6aa; }
+.window-toolbar button { border: 1px solid transparent; background: transparent; padding: 3px 6px; color: #182343; }
+.window-toolbar button:hover, .window-toolbar button:focus-visible { border-color: #7c9ac0; background: #dceafb; }
+.window-content { flex: 1; overflow: auto; padding: 24px; background: #fff; color: #252525; line-height: 1.6; }
+.window-content h1 { margin: 0 0 4px; color: #164b9e; font-size: 22px; }
+.window-content h2 { margin: 22px 0 6px; color: #235aaa; font-size: 15px; }
+.window-content p { max-width: 50em; margin: 8px 0; }
+.window-content a { color: #0055bb; }
+.window-content .note { padding: 12px; border: 1px solid #bbd1ee; background: #edf5ff; color: #4d5b6b; }
+.window-status { padding: 3px 8px; border-top: 1px solid #bbb; font-size: 11px; }
+.context-menu { position: absolute; z-index: 1900; min-width: 200px; padding: 3px; background: #fff; border: 1px solid #878787; box-shadow: 2px 3px 4px #0005; }
+.context-menu button { display: block; width: 100%; border: 0; text-align: left; padding: 6px 8px; background: white; }
+.context-menu button:hover { background: #316ac5; color: white; }
+@media (max-width: 600px) { .quick-launch { display: none; } .start-button { min-width: 82px; } .desktop-icon { width: 76px; min-height: 72px; font-size: 12px; } .icon-art { font-size: 30px; line-height: 34px; } .window { left: 3%; top: 6%; width: 94%; height: 80%; } .window-content { padding: 16px; } .window-toolbar { gap: 10px; } .tray { padding: 0 7px; } }
