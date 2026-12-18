@@ -5,9 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#245edb">
   <title>Inklink7</title>
-  <link rel="icon" type="image/png" href="favicon-xp.png">
-  <link rel="stylesheet" href="style.css">
-  <script src="desktop.js" defer></script>
+  <link rel="icon" type="image/png" href="assets/favicon-xp.png">
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/calculator.js" defer></script>
+  <script src="scripts/notepad.js" defer></script>
+  <script src="scripts/resize.js" defer></script>
+  <script src="scripts/apps.js" defer></script>
+  <script src="scripts/window-transitions.js" defer></script>
+  <script src="scripts/desktop.js" defer></script>
+  <script src="scripts/rover-player.js" defer></script>
+  <script src="assets/rover/agent.js" defer></script>
 </head>
 <body>
   <main id="desktop" class="desktop" aria-label="Desktop personale">
@@ -22,6 +29,7 @@
       <button class="desktop-icon" data-app="recycle"><span class="icon-art xp-icon" aria-hidden="true"></span><span class="icon-label">Cestino</span></button>
     </div>
     <div id="selection" class="selection" hidden aria-hidden="true"></div>
+    <button id="rover" type="button" aria-label="Rover, assistente animato" title="Rover"></button>
     <section id="windows" aria-label="Finestre aperte"></section>
     <div id="context-menu" class="context-menu" hidden role="menu">
       <button type="button" role="menuitem" data-action="refresh">↻ &nbsp; Aggiorna</button>
@@ -41,6 +49,7 @@
         <button data-app="experience"><span class="xp-icon" aria-hidden="true"></span>Esperienze</button>
         <button data-app="skills"><span class="xp-icon" aria-hidden="true"></span>Competenze</button>
         <button data-app="notepad"><span class="xp-icon" aria-hidden="true"></span>Blocco note</button>
+        <button data-app="calculator"><span class="xp-icon" aria-hidden="true"></span>Calcolatrice</button>
         <a class="github-link" href="https://github.com/Inklink7" target="_blank" rel="noopener noreferrer"><span class="xp-icon" aria-hidden="true"></span>GitHub ↗</a>
         <button data-app="about"><span class="xp-icon" aria-hidden="true"></span>Informazioni</button>
       </div>
@@ -50,7 +59,7 @@
 
   <footer class="taskbar" aria-label="Barra delle applicazioni">
     <button id="start-button" class="start-button" aria-expanded="false" aria-controls="start-menu"><img src="https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/start.png" alt=""><span>start</span></button>
-    <div class="quick-launch"><button type="button" data-app="about" aria-label="Informazioni sul desktop"><span class="xp-icon" aria-hidden="true"></span></button><button type="button" data-app="projects" aria-label="Apri progetti"><span class="xp-icon" aria-hidden="true"></span></button></div>
+    <div class="quick-launch"><button type="button" data-app="about" aria-label="Informazioni sul desktop"><span class="xp-icon" aria-hidden="true"></span></button><button type="button" data-app="projects" aria-label="Apri progetti"><span class="xp-icon" aria-hidden="true"></span></button><button type="button" data-app="calculator" aria-label="Apri calcolatrice" title="Calcolatrice"><span class="xp-icon" aria-hidden="true"></span></button></div>
     <div class="task-buttons" id="task-buttons"></div>
     <div class="tray"><span class="tray-volume xp-icon" aria-hidden="true"></span><time id="clock"></time></div>
   </footer>

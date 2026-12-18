@@ -1,41 +1,5 @@
 'use strict';
 
-// Contenuti del CV: sostituisci questi testi con i tuoi dati.
-const apps = {
-  profile: {
-    title: 'Il mio profilo', icon: '👤',
-    html: `<h1>Riccardo Marcaccio</h1><p>Benvenuto nel mio desktop personale.</p><h2>Profilo</h2><p class="note">Aggiungi qui una breve presentazione, il tuo ruolo e ciò che ti appassiona.</p>`
-  },
-  experience: {
-    title: 'Esperienze', icon: '📁',
-    html: `<h1>Esperienze</h1><p>Il mio percorso professionale e formativo.</p><p class="note">Qui potrai inserire ruoli, aziende, date e formazione.</p>`
-  },
-  skills: {
-    title: 'Competenze', icon: '💻',
-    html: `<h1>Competenze</h1><p>Strumenti, tecnologie e abilità.</p><p class="note">Qui potrai aggiungere le tue competenze tecniche e personali.</p>`
-  },
-  projects: {
-    title: 'Progetti', icon: '📂',
-    html: `<h1>Progetti</h1><h2>EG6 Highway Runner</h2><p>Un piccolo gioco arcade con una Civic EG6. Il progetto è attualmente in sviluppo locale.</p><h2>Altri progetti</h2><p>Scopri i repository pubblici sul mio <a href="https://github.com/Inklink7?tab=repositories" target="_blank" rel="noopener noreferrer">profilo GitHub ↗</a>.</p>`
-  },
-  contact: {
-    title: 'Contatti', icon: '✉️',
-    html: `<h1>Contatti</h1><p>Puoi trovarmi su <a href="https://github.com/Inklink7" target="_blank" rel="noopener noreferrer">GitHub: Inklink7 ↗</a>.</p><p class="note">Aggiungi qui i recapiti che desideri rendere pubblici.</p>`
-  },
-  notepad: {
-    title: 'appunti.txt - Blocco note',
-    html: `<textarea class="notepad-editor" aria-label="Contenuto di appunti.txt" spellcheck="false"></textarea>`
-  },
-  recycle: {
-    title: 'Cestino', icon: '🗑️',
-    html: `<h1>Cestino</h1><p>Il cestino è vuoto.</p><p class="note">Anche le idee scartate meritano una seconda possibilità.</p>`
-  },
-  about: {
-    title: 'Informazioni sul desktop', icon: '❔',
-    html: `<h1>Benvenuto!</h1><p>Questo sito è un piccolo desktop ispirato a Windows XP.</p><p>Seleziona un'icona con un clic e aprila con un doppio clic o premendo Invio. Su touch basta un tocco. Trascina le barre delle finestre, usa il menu Start e prova il clic destro sul desktop.</p>`
-  }
-};
-
 const desktop = document.getElementById('desktop');
 const windows = document.getElementById('windows');
 const tasks = document.getElementById('task-buttons');
@@ -46,12 +10,6 @@ const selection = document.getElementById('selection');
 const icons = [...document.querySelectorAll('.desktop-icon')];
 const openWindows = new Map();
 let zIndex = 10;
-let noteDraft = '';
-try {
-  noteDraft = localStorage.getItem('inklink7-notepad') || '';
-} catch (_) {
-  // The editor remains usable even when browser storage is unavailable.
-}
 
 const startImage = startButton.querySelector('img');
 startImage.addEventListener('error', () => { startImage.hidden = true; });
@@ -62,10 +20,19 @@ function toggleStart(open) {
   startButton.setAttribute('aria-expanded', String(open));
 }
 function focusWindow(entry) {
+  const restoring = entry.win.hidden;
   entry.win.hidden = false;
   entry.win.style.zIndex = ++zIndex;
   document.querySelectorAll('.task-button').forEach(button => button.classList.remove('active'));
   entry.task.classList.add('active');
+  if (restoring) animateWindow(entry, true);
+}
+
+function minimizeWindow(entry) {
+  if (entry.win.hidden) return;
+  animateWindow(entry, false);
+  entry.win.hidden = true;
+  entry.task.classList.remove('active');
 }
 function openApp(id) {
   const app = apps[id];
@@ -94,66 +61,34 @@ function openApp(id) {
   const entry = { win, task };
   openWindows.set(id, entry);
   focusWindow(entry);
-  win.classList.add('opening');
-  setTimeout(() => win.classList.remove('opening'), 500);
 
-  if (id === 'notepad') {
-    win.classList.add('notepad');
-    const editor = win.querySelector('.notepad-editor');
-    const status = win.querySelector('.window-status');
-    const toolbar = win.querySelector('.window-toolbar');
-    toolbar.innerHTML = '<button type="button" data-note-action="download">Salva come .txt</button><button type="button" data-note-action="select">Seleziona tutto</button>';
-    editor.value = noteDraft;
-    status.textContent = 'Gli appunti vengono salvati in questo browser, se disponibile.';
-    editor.addEventListener('input', () => {
-      noteDraft = editor.value;
-      try {
-        localStorage.setItem('inklink7-notepad', noteDraft);
-        status.textContent = 'Salvato in questo browser.';
-      } catch (_) {
-        status.textContent = 'Salvataggio nel browser non disponibile: scarica il file prima di uscire.';
-      }
-    });
-    function downloadNote() {
-      const url = URL.createObjectURL(new Blob([editor.value], { type: 'text/plain;charset=utf-8' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'appunti.txt';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-    toolbar.addEventListener('click', event => {
-      const action = event.target.closest('button')?.dataset.noteAction;
-      if (action === 'download') downloadNote();
-      if (action === 'select') { editor.focus(); editor.select(); }
-    });
-    editor.addEventListener('keydown', event => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
-        event.preventDefault();
-        downloadNote();
-      }
-    });
+  if (id === 'calculator') {
+    win.classList.add('calculator');
+    win.querySelector('.window-toolbar').hidden = true;
+    win.querySelector('.window-status').hidden = true;
+    setupCalculator(win);
   }
+  setupWindowResize(win, desktop);
+
+  if (id === 'notepad') setupNotepad(win);
 
   task.addEventListener('click', () => {
     if (!win.hidden && task.classList.contains('active')) {
-      win.hidden = true;
-      task.classList.remove('active');
+      minimizeWindow(entry);
     } else focusWindow(entry);
   });
   win.addEventListener('pointerdown', () => focusWindow(entry));
   win.addEventListener('click', event => {
     const action = event.target.closest('button[data-window-action]')?.dataset.windowAction;
     if (action === 'close') {
+      cancelWindowTransition(entry);
       win.remove();
       task.remove();
       openWindows.delete(id);
     } else if (action === 'minimize') {
-      win.hidden = true;
-      task.classList.remove('active');
+      minimizeWindow(entry);
     } else if (action === 'maximize') {
-      win.classList.toggle('maximized');
-      win.querySelector('.window-controls [data-window-action="maximize"]').setAttribute('aria-label', win.classList.contains('maximized') ? 'Ripristina' : 'Ingrandisci');
+      toggleMaximize(entry);
     } else if (action === 'help') {
       openApp('about');
     }
@@ -163,13 +98,18 @@ function openApp(id) {
   bar.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.target.closest('button') || win.classList.contains('maximized')) return;
     event.preventDefault();
+    cancelWindowTransition(entry);
     const bounds = win.getBoundingClientRect();
+    const desktopBounds = desktop.getBoundingClientRect();
     const dx = event.clientX - bounds.left;
     const dy = event.clientY - bounds.top;
+    win.style.left = `${bounds.left - desktopBounds.left}px`;
+    win.style.top = `${bounds.top - desktopBounds.top}px`;
+    win.style.translate = 'none';
     bar.setPointerCapture(event.pointerId);
     const move = e => {
-      const x = Math.max(0, Math.min(desktop.clientWidth - 60, e.clientX - dx));
-      const y = Math.max(0, Math.min(desktop.clientHeight - 32, e.clientY - dy));
+      const x = Math.max(0, Math.min(desktop.clientWidth - 60, e.clientX - desktopBounds.left - dx));
+      const y = Math.max(0, Math.min(desktop.clientHeight - 32, e.clientY - desktopBounds.top - dy));
       win.style.left = `${x}px`;
       win.style.top = `${y}px`;
     };
@@ -182,6 +122,8 @@ function openApp(id) {
     bar.addEventListener('pointerup', end);
     bar.addEventListener('pointercancel', end);
   });
+
+  animateWindow(entry, true);
 }
 
 function clearSelection() {
@@ -226,7 +168,7 @@ contextMenu.addEventListener('click', event => {
   if (action === 'about') openApp('about');
 });
 desktop.addEventListener('pointerdown', event => {
-  if (event.button !== 0 || event.target.closest('.desktop-icon, .window, .context-menu')) return;
+  if (event.button !== 0 || event.target.closest('.desktop-icon, .window, .context-menu, #rover')) return;
   clearSelection();
   const x = event.clientX, y = event.clientY;
   selection.hidden = false;

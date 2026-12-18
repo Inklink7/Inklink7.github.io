@@ -4,6 +4,7 @@
 [data-app="profile"] .xp-icon, [data-icon="profile"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/308(32x32).png"); }
 [data-app="experience"] .xp-icon, [data-icon="experience"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/337(32x32).png"); }
 [data-app="notepad"] .xp-icon, [data-icon="notepad"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/327(32x32).png"); }
+[data-app="calculator"] .xp-icon, [data-icon="calculator"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='3' fill='%23d5d2c2' stroke='%23303f5b'/%3E%3Crect x='8' y='5' width='16' height='7' fill='%23e9f3e8' stroke='%23687888'/%3E%3Cpath d='M9 15h3v3H9zm5 0h3v3h-3zm5 0h3v3h-3zM9 20h3v3H9zm5 0h3v3h-3zm5 0h3v3h-3zM9 25h3v3H9zm5 0h3v3h-3zm5 0h3v3h-3z' fill='%233972bb'/%3E%3C/svg%3E"); }
 [data-app="skills"] .xp-icon, [data-icon="skills"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/676(32x32).png"); }
 [data-app="projects"] .xp-icon, [data-icon="projects"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/318(32x32).png"); }
 [data-app="contact"] .xp-icon, [data-icon="contact"] { background-image: url("https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/887(32x32).png"); }
@@ -24,7 +25,7 @@ body { font: 13px Tahoma, Verdana, sans-serif; color: #182343; }
 button, a { font: inherit; }
 button { cursor: pointer; }
 .desktop { position: absolute; inset: 0 0 34px; overflow: hidden; user-select: none; }
-.wallpaper { position: absolute; inset: 0; background: url("https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png") center / cover no-repeat, radial-gradient(ellipse 90% 47% at 76% 107%, #70b92b 0 58%, transparent 59%), radial-gradient(ellipse 80% 44% at 14% 108%, #419f19 0 61%, transparent 62%), linear-gradient(#267dd0, #83c9f2 65%, #c3e7f4); }
+.wallpaper { position: absolute; inset: 0; background: url("https://raw.githubusercontent.com/innoob/WindowsXP_Default_Background/HEAD/timg.jpg") center / cover no-repeat, url("https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png") center / cover no-repeat, radial-gradient(ellipse 90% 47% at 76% 107%, #70b92b 0 58%, transparent 59%), radial-gradient(ellipse 80% 44% at 14% 108%, #419f19 0 61%, transparent 62%), linear-gradient(#267dd0, #83c9f2 65%, #c3e7f4); }
 .desktop-icons { position: absolute; left: 9px; top: 12px; bottom: 8px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 5px; }
 .desktop-icon { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; width: 86px; min-height: 82px; padding: 4px; color: white; background: transparent; border: 1px solid transparent; text-shadow: 1px 1px 3px #142e38, 1px 1px 2px #142e38; }
 .icon-art { font-family: "Segoe UI Emoji", sans-serif; font-size: 36px; line-height: 42px; filter: drop-shadow(1px 2px 1px #49666b); }
@@ -33,6 +34,8 @@ button { cursor: pointer; }
 .desktop-icon.selected .icon-label, .desktop-icon:focus-visible .icon-label { background: #0b4fbb; border: 1px dotted white; }
 .desktop-icon.selected .icon-art { filter: sepia(.2) hue-rotate(175deg) saturate(1.4) drop-shadow(1px 2px 1px #49666b); }
 .selection { position: absolute; border: 1px dotted #fff; background: rgba(40,110,225,.25); pointer-events: none; z-index: 999; }
+#rover { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; z-index: 2; width: 80px; height: 80px; padding: 0; border: 0; background: transparent url("../assets/rover/map.png") 0 0 no-repeat; }
+#rover:focus-visible { outline: 1px dotted white; outline-offset: 2px; }
 .taskbar { position: absolute; z-index: 2000; bottom: 0; left: 0; right: 0; height: 34px; display: flex; align-items: center; background: linear-gradient(#0997ff 0%,#0053ee 12%,#0050db 55%,#0645ad 100%); box-shadow: 0 -1px 2px #2d66c2; color: #fff; }
 .start-button { position: relative; height: 34px; width: 105px; min-width: 105px; overflow: hidden; padding: 0; border: 0; border-radius: 0 13px 13px 0; color: white; font: bold italic 20px "Trebuchet MS", sans-serif; text-shadow: 1px 2px 2px #164416; background: linear-gradient(#8fd783 0%,#3fac3c 12%,#258a27 60%,#126314 100%); box-shadow: inset -2px 0 5px #10521a; }
 .start-button img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -58,11 +61,9 @@ button { cursor: pointer; }
 .start-menu button:hover small { color: #e9f1ff; }
 .start-footer { display: flex; justify-content: flex-end; background: linear-gradient(#4085d9,#1760c5); padding: 5px; }
 .start-footer button { width: auto; color: white; }
-.window { position: absolute; left: 18%; top: 12%; width: min(590px, 78vw); height: min(440px, 75%); min-width: 260px; min-height: 210px; display: flex; flex-direction: column; border: 3px solid #1762d1; border-top: 0; border-radius: 8px 8px 2px 2px; background: #ece9d8; box-shadow: 3px 5px 12px #142d4c88; user-select: text; }
-.window.maximized { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
-.window.opening { animation: xp-open 450ms steps(9, end) both; transform-origin: left bottom; }
-@keyframes xp-open { from { opacity: .4; transform: translate(-30px, 30px) scale(.9); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .window.opening { animation: none; } }
+.window { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(590px, 78vw); height: min(440px, 75%); min-width: 260px; min-height: 210px; display: flex; flex-direction: column; border: 3px solid #1762d1; border-top: 0; border-radius: 8px 8px 2px 2px; background: #ece9d8; box-shadow: 3px 5px 12px #142d4c88; user-select: text; }
+.window.maximized { left: 0 !important; top: 0 !important; translate: none !important; width: 100% !important; height: 100% !important; }
+.window-transition { position: fixed; z-index: 2200; overflow: hidden; pointer-events: none; box-shadow: 2px 2px 4px #142d4c88; }
 .window.notepad .window-content { padding: 0; display: flex; overflow: hidden; }
 .notepad-editor { width: 100%; height: 100%; resize: none; padding: 4px; border: 1px solid #7f9db9; outline: none; color: #000; background: white; font: 14px "Lucida Console", "Courier New", monospace; line-height: 1.3; }
 .title-bar { flex: 0 0 31px; display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 3px 7px; border-radius: 6px 6px 0 0; color: white; background: linear-gradient(#2c8eff 0%,#0055e7 23%,#0053dc 75%,#0043b5 100%); cursor: move; user-select: none; }
@@ -82,7 +83,28 @@ button { cursor: pointer; }
 .window-content a { color: #0055bb; }
 .window-content .note { padding: 12px; border: 1px solid #bbd1ee; background: #edf5ff; color: #4d5b6b; }
 .window-status { padding: 3px 8px; border-top: 1px solid #bbb; font-size: 11px; }
+.resize-handle { position: absolute; z-index: 5; touch-action: none; }
+.resize-n, .resize-s { left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+.resize-n { top: 0; } .resize-s { bottom: 0; }
+.resize-e, .resize-w { top: 8px; bottom: 8px; width: 6px; cursor: ew-resize; }
+.resize-e { right: 0; } .resize-w { left: 0; }
+.resize-ne, .resize-nw, .resize-se, .resize-sw { width: 10px; height: 10px; z-index: 6; }
+.resize-ne { top: 0; right: 0; cursor: nesw-resize; } .resize-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.resize-nw { top: 0; left: 0; cursor: nwse-resize; } .resize-se { bottom: 0; right: 0; cursor: nwse-resize; }
+.window.maximized .resize-handle { display: none; }
+.window.calculator { width: 320px; height: 330px; }
+.window.calculator .window-content { padding: 0 8px 8px; background: #ece9d8; color: #000; overflow: auto; line-height: normal; }
+.calculator-menu { margin: 0 -8px 8px; padding: 4px 7px; border-bottom: 1px solid #aca899; white-space: nowrap; }
+.calculator-display { display: flex; align-items: stretch; gap: 5px; height: 28px; margin-bottom: 12px; }
+.calculator-memory { display: grid; place-items: center; width: 26px; border: 1px inset #aaa; color: #a00000; }
+.calculator-display output { flex: 1; min-width: 0; padding: 4px; background: white; border: 2px inset #ddd; text-align: right; overflow: hidden; white-space: nowrap; font: 14px Tahoma, sans-serif; }
+.calculator-keys { display: grid; gap: 5px; }
+.calculator-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.calculator-commands { grid-template-columns: repeat(7, 1fr); }
+.calculator-row button { min-width: 0; height: 28px; padding: 1px; color: #d00000; background: #f2f1e9; border: 2px outset #fff; border-radius: 2px; font: 13px Tahoma, sans-serif; }
+.calculator-row button:active { border-style: inset; }
+.calculator-row .calculator-digit { color: #0000b0; font-weight: bold; }
 .context-menu { position: absolute; z-index: 1900; min-width: 200px; padding: 3px; background: #fff; border: 1px solid #878787; box-shadow: 2px 3px 4px #0005; }
 .context-menu button { display: block; width: 100%; border: 0; text-align: left; padding: 6px 8px; background: white; }
 .context-menu button:hover { background: #316ac5; color: white; }
-@media (max-width: 600px) { .quick-launch { display: none; } .start-button { min-width: 82px; } .desktop-icon { width: 76px; min-height: 72px; font-size: 12px; } .icon-art { font-size: 30px; line-height: 34px; } .window { left: 3%; top: 6%; width: 94%; height: 80%; } .window-content { padding: 16px; } .window-toolbar { gap: 10px; } .tray { padding: 0 7px; } }
+@media (max-width: 600px) { .quick-launch { display: none; } .start-button { min-width: 82px; } .desktop-icon { width: 76px; min-height: 72px; font-size: 12px; } .icon-art { font-size: 30px; line-height: 34px; } .window { width: 94%; height: 80%; } .window-content { padding: 16px; } .window-toolbar { gap: 10px; } .tray { padding: 0 7px; } }
